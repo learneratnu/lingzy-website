@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lingzy — Speak With the World Through Language Exchange</title>
+  <meta name="description" content="Practice 48+ languages for free with native speakers worldwide through instant voice matching, live voice rooms, smart AI translation, and cultural Moments on Lingzy." />
+  <meta property="og:title" content="Lingzy — Speak With the World" />
+  <meta property="og:description" content="Connect with native language partners across 48+ languages via real-time voice rooms, instant voice match, smart translation chat, and Moments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lingzy.live/" />
+  <link rel="canonical" href="https://lingzy.live/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Lingzy Home">
+        <span class="brand-mark">L</span>
+        <span>Lingzy</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#partners" data-i18n="navPartners">Find Partners</a>
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#rooms" data-i18n="navRooms">Voice Rooms</a>
+        <a href="#safety" data-i18n="navSafety">Safety</a>
+        <a href="/privacy/" data-i18n="navPrivacy">Privacy</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="uiLangSelect" class="lang-select" aria-label="Website Language">
+          <option value="en">EN · English</option>
+          <option value="ru">RU · Русский</option>
+          <option value="bn">BN · বাংলা</option>
+          <option value="es">ES · Español</option>
+          <option value="zh">ZH · 中文</option>
+          <option value="ar">AR · العربية</option>
+          <option value="ja">JA · 日本語</option>
+        </select>
+        <a href="/download/" class="btn btn-primary header-cta-desktop" data-i18n="navDownload">Download</a>
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav">
+      <a href="#partners">Find Partners</a>
+      <a href="#features">Features</a>
+      <a href="#rooms">Voice Rooms</a>
+      <a href="#safety">Safety &amp; Trust</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/download/" style="color:var(--primary);">Download Lingzy (Android)</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="dot-live"></span>
+            <span data-i18n="heroBadge">Early Beta Live on Android &middot; 48+ Global Languages</span>
+          </div>
+          <h1>
+            <span data-i18n="heroTitlePre">Speak With the</span>
+            <span class="text-gradient" data-i18n="heroTitleAccent">World</span>
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Meet friendly native speakers across the globe and build real fluency through free text, voice calls, live voice rooms, and smart instant translation.
+          </p>
+
+          <p class="practice-label" data-i18n="heroPickerLabel">I want to practice</p>
+          <div class="hero-picker-row">
+            <div class="picker-select-wrap">
+              <select id="practiceLangSelect" class="picker-select" aria-label="Choose a language to practice">
+                <option value="en">English (English)</option>
+                <option value="es" selected>Español (Spanish)</option>
+                <option value="ja">日本語 (Japanese)</option>
+                <option value="ko">한국어 (Korean)</option>
+                <option value="zh">中文 (Chinese)</option>
+                <option value="ru">Русский (Russian)</option>
+                <option value="bn">বাংলা (Bengali)</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+                <option value="pt">Português (Portuguese)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="tr">Türkçe (Turkish)</option>
+                <option value="id">Bahasa Indonesia (Indonesian)</option>
+                <option value="it">Italiano (Italian)</option>
+                <option value="vi">Tiếng Việt (Vietnamese)</option>
+                <option value="th">ไทย (Thai)</option>
+                <option value="pl">Polski (Polish)</option>
+                <option value="nl">Nederlands (Dutch)</option>
+                <option value="uk">Українська (Ukrainian)</option>
+              </select>
+              <svg class="picker-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+            <a id="heroStartBtn" href="/download/?lang=es" class="btn btn-primary hero-cta-btn" data-i18n="heroStart">Start free</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span>&#10003; Free to join</span>
+            <span>&#10003; 14 App Interface Languages</span>
+            <span>&#10003; Zero-Nudity AI Safety Shield</span>
+          </div>
+        </div>
+
+        <!-- Interactive App Visual -->
+        <div class="hero-visual">
+          <div class="float-chip top-left">
+            <div style="font-size:11px;color:var(--primary);text-transform:uppercase;letter-spacing:.06em;">Instant Translation</div>
+            <div style="margin-top:3px;">"¡Hola! ¿Practicamos hoy?"</div>
+            <div style="font-size:11.5px;color:var(--muted-light);font-weight:600;margin-top:2px;">&rarr; "Hi! Shall we practice today?"</div>
+          </div>
+
+          <div class="phone-frame" aria-label="Lingzy App Interface Preview">
+            <div class="phone-notch"></div>
+            <div class="phone-body">
+              <div class="phone-topbar">
+                <span class="phone-title">Connect</span>
+                <span class="pill-mini pill-green"><span class="dot-live" style="width:6px;height:6px;box-shadow:none;"></span> Ready to Talk</span>
+              </div>
+
+              <div class="voice-hero-card">
+                <div style="font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#bae6fd;">Live Voice Match</div>
+                <h4>Practice speaking in 1 tap</h4>
+                <p>Instant 1-on-1 voice pairing matched to your target language and proficiency level.</p>
+                <span class="voice-hero-btn">Find a Voice Partner &rarr;</span>
+              </div>
+
+              <div class="mini-partner-card">
+                <div class="avatar-circle" style="background:linear-gradient(135deg,#2563eb,#0ea5e9);">AR<span class="avatar-online"></span></div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:800;font-size:13.5px;display:flex;justify-content:space-between;">
+                    <span>Aiko &middot; Tokyo</span>
+                    <span class="pill-mini pill-blue">JP &harr; EN</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--muted-light);margin-top:2px;">
+                    EN Level <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mini-partner-card" style="margin-bottom:0;">
+                <div class="avatar-circle" style="background:linear-gradient(135deg,#0f172a,#334155);">MS<span class="avatar-online"></span></div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:800;font-size:13.5px;display:flex;justify-content:space-between;">
+                    <span>Mateo &middot; Madrid</span>
+                    <span class="pill-mini pill-blue">ES &harr; BN</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--muted-light);margin-top:2px;">
+                    BN Level <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip bottom-right">
+            <div style="display:flex;align-items:center;gap:7px;">
+              <span class="dot-live"></span>
+              <span>Voice Room Live &middot; 8 Speakers</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted-light);font-weight:600;margin-top:3px;">Daily English &amp; Japanese Café</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CHOOSE ANY LANGUAGE STRIP -->
+    <section class="section section-soft" id="languages">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">48+ Languages Supported</span>
+          <h2 data-i18n="langSectionTitle">Practice the language you love</h2>
+          <p>Tap any language below to start exploring native partners, voice rooms, and curated learning circles.</p>
+        </div>
+
+        <div class="lang-grid" id="langGrid">
+          <button class="lang-tile" data-lang="en"><div class="lang-code-badge">EN</div><span class="lang-native">English</span><span class="lang-en">English</span></button>
+          <button class="lang-tile active" data-lang="es"><div class="lang-code-badge">ES</div><span class="lang-native">Español</span><span class="lang-en">Spanish</span></button>
+          <button class="lang-tile" data-lang="ja"><div class="lang-code-badge">JA</div><span class="lang-native">日本語</span><span class="lang-en">Japanese</span></button>
+          <button class="lang-tile" data-lang="ko"><div class="lang-code-badge">KO</div><span class="lang-native">한국어</span><span class="lang-en">Korean</span></button>
+          <button class="lang-tile" data-lang="zh"><div class="lang-code-badge">ZH</div><span class="lang-native">中文</span><span class="lang-en">Chinese</span></button>
+          <button class="lang-tile" data-lang="ru"><div class="lang-code-badge">RU</div><span class="lang-native">Русский</span><span class="lang-en">Russian</span></button>
+          <button class="lang-tile" data-lang="bn"><div class="lang-code-badge">BN</div><span class="lang-native">বাংলা</span><span class="lang-en">Bengali</span></button>
+          <button class="lang-tile" data-lang="ar"><div class="lang-code-badge">AR</div><span class="lang-native">العربية</span><span class="lang-en">Arabic</span></button>
+          <button class="lang-tile" data-lang="fr"><div class="lang-code-badge">FR</div><span class="lang-native">Français</span><span class="lang-en">French</span></button>
+          <button class="lang-tile" data-lang="de"><div class="lang-code-badge">DE</div><span class="lang-native">Deutsch</span><span class="lang-en">German</span></button>
+          <button class="lang-tile" data-lang="pt"><div class="lang-code-badge">PT</div><span class="lang-native">Português</span><span class="lang-en">Portuguese</span></button>
+          <button class="lang-tile" data-lang="hi"><div class="lang-code-badge">HI</div><span class="lang-native">हिन्दी</span><span class="lang-en">Hindi</span></button>
+          <button class="lang-tile" data-lang="tr"><div class="lang-code-badge">TR</div><span class="lang-native">Türkçe</span><span class="lang-en">Turkish</span></button>
+          <button class="lang-tile" data-lang="id"><div class="lang-code-badge">ID</div><span class="lang-native">Indonesia</span><span class="lang-en">Indonesian</span></button>
+          <button class="lang-tile" data-lang="it"><div class="lang-code-badge">IT</div><span class="lang-native">Italiano</span><span class="lang-en">Italian</span></button>
+          <button class="lang-tile" data-lang="vi"><div class="lang-code-badge">VI</div><span class="lang-native">Tiếng Việt</span><span class="lang-en">Vietnamese</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. IDEAL LANGUAGE PARTNERS -->
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Global Partner Matching</span>
+          <h2>Find your ideal language partner</h2>
+          <p>Match by native language, learning targets, proficiency level, country, and real-time online availability.</p>
+        </div>
+
+        <div class="partners-grid">
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8);">SJ<span class="avatar-online"></span></div>
+              <div>
+                <h3 class="partner-name">Soraia</h3>
+                <div class="partner-loc">Lisbon, Portugal &middot; Online now</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE PT</span>
+              <span>&harr;</span>
+              <span class="tag-learn">EN <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Graphic designer who loves coffee shops, cinema, and 15-minute evening voice chats.</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#0f172a,#2563eb);">KT<span class="avatar-online"></span></div>
+              <div>
+                <h3 class="partner-name">Kenji</h3>
+                <div class="partner-loc">Osaka, Japan &middot; Online now</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE JA</span>
+              <span>&harr;</span>
+              <span class="tag-learn">ES <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Happy to help with natural Japanese conversation and Osaka travel tips!</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#0284c7,#10b981);">ND</div>
+              <div>
+                <h3 class="partner-name">Nadia</h3>
+                <div class="partner-loc">Dhaka, Bangladesh &middot; Active 4m ago</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE BN</span>
+              <span>&harr;</span>
+              <span class="tag-learn">DE <span class="prof-bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Preparing for master's studies in Munich — looking for patient German practice partners.</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#334155,#0ea5e9);">DV<span class="avatar-online"></span></div>
+              <div>
+                <h3 class="partner-name">Dmitry</h3>
+                <div class="partner-loc">Kazan, Russia &middot; Online now</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE RU</span>
+              <span>&harr;</span>
+              <span class="tag-learn">EN <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Software engineer hosting weekend English-Russian voice rooms on tech and books.</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#1e40af,#06b6d4);">LM<span class="avatar-online"></span></div>
+              <div>
+                <h3 class="partner-name">Lucía</h3>
+                <div class="partner-loc">Buenos Aires, Argentina &middot; Online</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE ES</span>
+              <span>&harr;</span>
+              <span class="tag-learn">KO <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Love sharing cultural Moments, street food photos, and learning everyday Korean phrases.</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#0369a1,#6366f1);">JH</div>
+              <div>
+                <h3 class="partner-name">Ji-hoon</h3>
+                <div class="partner-loc">Seoul, South Korea &middot; Active 9m ago</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE KO</span>
+              <span>&harr;</span>
+              <span class="tag-learn">FR <span class="prof-bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Ask me anything about Seoul cafes or Korean pronunciation — let's trade voice notes!</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#0f766e,#0ea5e9);">YA<span class="avatar-online"></span></div>
+              <div>
+                <h3 class="partner-name">Yasmine</h3>
+                <div class="partner-loc">Casablanca, Morocco &middot; Online</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE AR</span>
+              <span>&harr;</span>
+              <span class="tag-learn">JA <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Trilingual Arabic/French/English speaker now learning Japanese kanji one Moment a day.</p>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-head">
+              <div class="avatar-circle" style="background:linear-gradient(135deg,#1d4ed8,#0f172a);">LW</div>
+              <div>
+                <h3 class="partner-name">Lukas</h3>
+                <div class="partner-loc">Vienna, Austria &middot; Active 12m ago</div>
+              </div>
+            </div>
+            <div class="lang-exchange-row">
+              <span class="tag-native">NATIVE DE</span>
+              <span>&harr;</span>
+              <span class="tag-learn">ZH <span class="prof-bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+            </div>
+            <p class="partner-bio">Always happy to review German grammar in Moments and practice Mandarin tones live.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GLOBAL STATS BAND -->
+    <section class="stats-band">
+      <div class="container">
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="section-kicker" style="color:#7dd3fc;">Designed for Global Fluency</span>
+          <h2 style="color:#ffffff;">A Borderless Language &amp; Cultural Exchange</h2>
+          <p style="color:#e0f2fe;">Built from the ground up for natural speaking, respectful friendship, and effortless cross-language communication.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">48+</div>
+            <div class="stat-lbl">World Languages &amp; Native Scripts</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">14</div>
+            <div class="stat-lbl">Instant App Interface Languages</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">166+</div>
+            <div class="stat-lbl">Countries &amp; Local Timezones</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">24/7</div>
+            <div class="stat-lbl">AI + Human Safety Protection</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURE SHOWCASE ROWS -->
+    <section class="section" id="features">
+      <div class="container">
+        <!-- Feature 1: Smart Chat & AI Translation -->
+        <div class="feature-row">
+          <div class="feature-copy">
+            <span class="section-kicker">Smart Messaging</span>
+            <h3>Chat naturally with built-in AI translation &amp; grammar help</h3>
+            <p>Never get stuck searching a dictionary mid-sentence. Translate incoming messages with one tap, listen to native pronunciation, and organize pinned or archived chats effortlessly.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">&#10003;</span>One-tap instant message translation across 48+ languages</li>
+              <li><span class="check-dot">&#10003;</span>Friendly inline grammar suggestions from native speakers</li>
+              <li><span class="check-dot">&#10003;</span>Voice messages, modern emojis, chat themes &amp; group admin controls</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mockup-card">
+              <div class="chat-bubble incoming">
+                <strong>Kenji (JP)</strong><br />
+                今日はすごくいい天気だね！散歩に行こうかな。
+                <div class="translation-line">EN: The weather is super nice today! Maybe I'll go for a walk.</div>
+              </div>
+              <div class="chat-bubble outgoing">
+                Yesterday I <span style="text-decoration:underline;">go</span> to the park with my friends and practiced Japanese!
+              </div>
+              <div class="chat-bubble incoming" style="margin-bottom:0;">
+                <strong>Helpful Correction</strong>
+                <div class="correction-line">
+                  Yesterday I <span class="strike">go</span> <strong>went</strong> to the park with my friends and practiced Japanese!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 2: Live Voice Rooms & Broadcasts -->
+        <div class="feature-row reverse" id="rooms">
+          <div class="feature-copy">
+            <span class="section-kicker">Voice Rooms &amp; Live Stage</span>
+            <h3>Speak with confidence in live Voice Rooms &amp; Broadcasts</h3>
+            <p>Drop into themed audio rooms filtered by any of 48+ languages, take a seat on stage when you're ready to talk, or launch a live video stream to share your culture in real time.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">&#10003;</span>Real-time low-latency audio stages with verified Host controls</li>
+              <li><span class="check-dot">&#10003;</span>Filter rooms by language or start your own room in seconds</li>
+              <li><span class="check-dot">&#10003;</span>Full-screen live broadcasts with floating chat &amp; reactions</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mockup-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="pill-mini pill-blue">ENGLISH &middot; BEGINNER FRIENDLY</span>
+                <span class="pill-mini pill-green">LIVE &middot; 14 Listening</span>
+              </div>
+              <h4 style="margin:0 0 4px;font-size:18px;font-weight:900;">Late-Night Coffee &amp; Speaking Practice</h4>
+              <p style="margin:0;font-size:13px;color:var(--muted);">Everyone welcome! Introduce yourself in 2 sentences.</p>
+              <div class="voice-seats">
+                <div class="seat-item">
+                  <div class="avatar-circle" style="margin:0 auto 6px;background:#1d4ed8;">MO</div>
+                  Host
+                </div>
+                <div class="seat-item">
+                  <div class="avatar-circle" style="margin:0 auto 6px;background:#0ea5e9;">AK</div>
+                  Aiko
+                </div>
+                <div class="seat-item">
+                  <div class="avatar-circle" style="margin:0 auto 6px;background:#10b981;">LU</div>
+                  Lucía
+                </div>
+                <div class="seat-item" style="border-style:dashed;color:var(--primary);">
+                  <div class="avatar-circle" style="margin:0 auto 6px;background:#eff6ff;color:#2563eb;">+</div>
+                  Join Mic
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feature 3: Moments Community & Learning Studio -->
+        <div class="feature-row">
+          <div class="feature-copy">
+            <span class="section-kicker">Moments &amp; Learning Studio</span>
+            <h3>Share daily Moments and build streaks that actually stick</h3>
+            <p>Post photos, short videos, or language questions to the global Moments feed and get warm feedback from native speakers. Turn saved phrases into tap-to-flip flashcards inside Learning Studio.</p>
+            <ul class="check-list">
+              <li><span class="check-dot">&#10003;</span>Rich photo &amp; video Moment composer with built-in crop &amp; filters</li>
+              <li><span class="check-dot">&#10003;</span>Browse For You, Following, Nearby, or filter by all 48 languages</li>
+              <li><span class="check-dot">&#10003;</span>Interactive flashcards with speech playback &amp; daily streaks</li>
+            </ul>
+          </div>
+          <div class="feature-visual">
+            <div class="mockup-card">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                <div class="avatar-circle" style="background:linear-gradient(135deg,#0f172a,#0284c7);">ND</div>
+                <div>
+                  <div style="font-weight:800;font-size:14.5px;">Nadia &middot; <span style="color:var(--primary);font-size:12px;">BN &rarr; DE</span></div>
+                  <div style="font-size:12px;color:var(--muted-light);">Dhaka &middot; 12m ago</div>
+                </div>
+              </div>
+              <p style="margin:0 0 12px;font-size:14.5px;color:var(--navy);">
+                "Heute habe ich zum ersten Mal allein auf Deutsch Kaffee bestellt!" — Is this sentence natural?
+              </p>
+              <div style="background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:12px;font-size:13px;">
+                <strong style="color:var(--primary-dark);">Lukas (Native DE):</strong> Perfectly natural! You can even add <em>"im Café"</em> at the end. Great job!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SAFETY & PRIVACY TRUST SECTION -->
+    <section class="section section-soft" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Trust &amp; Safety</span>
+          <h2>Safe, respectful, and under your control</h2>
+          <p>Lingzy combines automated media screening with clear privacy settings so you can focus purely on learning and genuine friendship.</p>
+        </div>
+
+        <div class="stories-grid">
+          <div class="story-card">
+            <div>
+              <h4>Zero-Tolerance Media Shield</h4>
+              <p>Uploaded avatars, covers, and Moment media are automatically verified to keep the community free of explicit content and unsafe files.</p>
+            </div>
+          </div>
+          <div class="story-card">
+            <div>
+              <h4>Real Presence &amp; Granular Privacy</h4>
+              <p>Control whether others see your online status, approximate location, or can ring you — with instant one-tap Block &amp; Report tools.</p>
+            </div>
+          </div>
+          <div class="story-card">
+            <div>
+              <h4>Full Data Ownership</h4>
+              <p>Export a complete JSON archive of your account data or permanently delete your account anytime inside Settings or via <a href="/delete-account/" style="color:var(--primary);font-weight:700;">lingzy.live/delete-account</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. COMMUNITY VOICES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Early Community Feedback</span>
+          <h2>Why learners choose Lingzy</h2>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card">
+            <div>
+              <div class="story-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h4>Real speaking confidence</h4>
+              <p>"Five minutes in a live Voice Room gave me more speaking courage than months of memorizing textbook tables alone."</p>
+            </div>
+            <div class="story-author">Arjun &middot; Learning German</div>
+          </article>
+
+          <article class="story-card">
+            <div>
+              <div class="story-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h4>Clean, modern interface</h4>
+              <p>"Switching the entire app into Russian or Bengali with one tap makes Lingzy feel welcoming right from day one."</p>
+            </div>
+            <div class="story-author">Elena &middot; Learning English</div>
+          </article>
+
+          <article class="story-card">
+            <div>
+              <div class="story-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h4>Effortless translation in chat</h4>
+              <p>"Even as a beginner in Japanese, I can hold full conversations thanks to instant translation and kind native corrections."</p>
+            </div>
+            <div class="story-author">Carlos &middot; Learning Japanese</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-card">
+          <h2>Ready to speak with the world?</h2>
+          <p>Download Lingzy for Android today, set your native and target languages in seconds, and meet your first conversation partner for free.</p>
+          <div class="cta-actions">
+            <a href="/download/" class="btn btn-white">Download Lingzy (Android)</a>
+            <a href="mailto:support@lingzy.live" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#ffffff;border-color:rgba(255,255,255,0.35);">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand footer-brand">
+            <span class="brand-mark">L</span>
+            <span style="color:#ffffff;">Lingzy</span>
+          </a>
+          <p style="font-size:14px;color:#94a3b8;max-width:300px;margin:0;">
+            Global language exchange, instant voice matching, live voice rooms, and cultural community for Android (<code>com.lingzy.app</code>).
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#partners">Find Partners</a></li>
+            <li><a href="#features">Smart Chat &amp; AI</a></li>
+            <li><a href="#rooms">Voice Rooms &amp; Live</a></li>
+            <li><a href="/download/">Download Android Beta</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal &amp; Safety</h4>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms &amp; Community Rules</a></li>
+            <li><a href="/delete-account/">Delete Account &amp; Data</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Official Contact</h4>
+          <ul>
+            <li><a href="mailto:support@lingzy.live">support@lingzy.live</a></li>
+            <li><a href="mailto:privacy@lingzy.live">privacy@lingzy.live</a></li>
+            <li><a href="mailto:safety@lingzy.live">safety@lingzy.live</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Lingzy. Founded by Monirul. All rights reserved.</span>
+        <span>Built for global language learners worldwide.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        navPartners: "Find Partners", navFeatures: "Features", navRooms: "Voice Rooms", navSafety: "Safety", navPrivacy: "Privacy", navDownload: "Download",
+        heroBadge: "Early Beta Live on Android · 48+ Global Languages",
+        heroTitlePre: "Speak With the", heroTitleAccent: "World",
+        heroSub: "Meet friendly native speakers across the globe and build real fluency through free text, voice calls, live voice rooms, and smart instant translation.",
+        heroPickerLabel: "I want to practice", heroStart: "Start free",
+        langSectionTitle: "Practice the language you love"
+      },
+      ru: {
+        navPartners: "Собеседники", navFeatures: "Функции", navRooms: "Голосовые комнаты", navSafety: "Безопасность", navPrivacy: "Приватность", navDownload: "Скачать",
+        heroBadge: "Бета для Android · 48+ языков мира",
+        heroTitlePre: "Говори со всем", heroTitleAccent: "миром",
+        heroSub: "Находите носителей языка по всему миру и практикуйтесь бесплатно через чат, голосовые звонки, живые комнаты и мгновенный перевод.",
+        heroPickerLabel: "Я хочу изучать", heroStart: "Начать бесплатно",
+        langSectionTitle: "Практикуйте любой язык"
+      },
+      bn: {
+        navPartners: "বন্ধু খুঁজুন", navFeatures: "ফিচার", navRooms: "ভয়েস রুম", navSafety: "নিরাপত্তা", navPrivacy: "প্রাইভেসি", navDownload: "ডাউনলোড",
+        heroBadge: "অ্যান্ড্রয়েড আর্লি বেটা · ৪৮+ বিশ্ব ভাষা",
+        heroTitlePre: "কথা বলুন পুরো", heroTitleAccent: "বিশ্বের সাথে",
+        heroSub: "বিশ্বজুড়ে নেটিভ স্পিকারদের সাথে পরিচিত হন এবং ফ্রি চ্যাট, ভয়েস কল, লাইভ ভয়েস রুম ও স্মার্ট অনুবাদের মাধ্যমে ভাষা শিখুন।",
+        heroPickerLabel: "আমি যে ভাষা শিখতে চাই", heroStart: "ফ্রি শুরু করুন",
+        langSectionTitle: "আপনার পছন্দের ভাষা চর্চা করুন"
+      },
+      es: {
+        navPartners: "Compañeros", navFeatures: "Funciones", navRooms: "Salas de Voz", navSafety: "Seguridad", navPrivacy: "Privacidad", navDownload: "Descargar",
+        heroBadge: "Beta en Android · 48+ idiomas globales",
+        heroTitlePre: "Habla con el", heroTitleAccent: "Mundo",
+        heroSub: "Conecta con hablantes nativos de todo el planeta y practica gratis mediante chat, llamadas de voz, salas en vivo y traducción instantánea.",
+        heroPickerLabel: "Quiero practicar", heroStart: "Empezar gratis",
+        langSectionTitle: "Practica el idioma que te apasiona"
+      },
+      zh: {
+        navPartners: "寻找语伴", navFeatures: "核心功能", navRooms: "语音房", navSafety: "社区安全", navPrivacy: "隐私政策", navDownload: "下载应用",
+        heroBadge: "Android 抢先体验版 · 支持 48+ 全球语言",
+        heroTitlePre: "与世界", heroTitleAccent: "自由对话",
+        heroSub: "结识全球母语者，通过免费文字聊天、语音通话、实时语音房和智能翻译轻松提升语言流利度。",
+        heroPickerLabel: "我想练习", heroStart: "免费开始",
+        langSectionTitle: "选择你想练习的语言"
+      },
+      ar: {
+        navPartners: "شركاء اللغة", navFeatures: "الميزات", navRooms: "غرف الصوت", navSafety: "الأمان", navPrivacy: "الخصوصية", navDownload: "تحميل",
+        heroBadge: "نسخة أندرويد التجريبية · أكثر من 48 لغة",
+        heroTitlePre: "تحدث مع", heroTitleAccent: "العالم",
+        heroSub: "تواصل مع متحدثين أصليين حول العالم وتدرّب مجانًا عبر الدردشة والمكالمات الصوتية وغرف الصوت المباشرة والترجمة الفورية.",
+        heroPickerLabel: "أريد ممارسة", heroStart: "ابدأ مجانًا",
+        langSectionTitle: "مارس اللغة التي تحبها"
+      },
+      ja: {
+        navPartners: "パートナー探し", navFeatures: "機能", navRooms: "ボイスルーム", navSafety: "安全性", navPrivacy: "プライバシー", navDownload: "ダウンロード",
+        heroBadge: "Android ベータ版公開中 · 48言語以上対応",
+        heroTitlePre: "世界と", heroTitleAccent: "話そう",
+        heroSub: "世界中のネイティブスピーカーと無料でつながり、チャット・音声通話・ボイスルーム・スマート翻訳で楽しく語学力を伸ばせます。",
+        heroPickerLabel: "練習したい言語", heroStart: "無料で始める",
+        langSectionTitle: "好きな言語を練習しよう"
+      }
+    };
+
+    const uiSelect = document.getElementById("uiLangSelect");
+    uiSelect.addEventListener("change", () => {
+      const code = uiSelect.value;
+      const dict = translations[code] || translations.en;
+      document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+    });
+
+    const practiceSelect = document.getElementById("practiceLangSelect");
+    const heroStartBtn = document.getElementById("heroStartBtn");
+    const tiles = document.querySelectorAll(".lang-tile");
+
+    function syncLang(code) {
+      if (practiceSelect.querySelector('option[value="' + code + '"]')) {
+        practiceSelect.value = code;
+      }
+      heroStartBtn.href = "/download/?lang=" + encodeURIComponent(code);
+      tiles.forEach((t) => t.classList.toggle("active", t.dataset.lang === code));
+    }
+
+    practiceSelect.addEventListener("change", () => syncLang(practiceSelect.value));
+    tiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        syncLang(tile.dataset.lang);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    const menuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    menuBtn.addEventListener("click", () => mobileNav.classList.toggle("open"));
+  </script>
+</body>
+</html>
