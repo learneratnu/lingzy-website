@@ -1,0 +1,25 @@
+# Lingzy
+
+> Lingzy (`com.lingzy.app`) is a free global language exchange and social voice community app for Android where learners practice 48+ languages with native speakers through instant 1-on-1 Voice Match, live multi-speaker Voice Rooms, Live Video Broadcasts, smart AI chat translation, grammar corrections, cultural Moments, and interactive flashcards.
+
+Founded by Monirul. Website: https://lingzy.live
+
+## Key Pages
+- [Home](https://lingzy.live/): Overview of Lingzy's global language exchange platform, 48+ supported languages, 14 app display languages, Voice Match, Voice Rooms, Moments, and Safety Shield.
+- [Download Lingzy for Android](https://lingzy.live/download/): Early Beta access details for Android (`com.lingzy.app`, Android 8.0+).
+- [Privacy Policy](https://lingzy.live/privacy/): Data handling, granular privacy controls, AI media moderation, and user data rights.
+- [Terms & Community Guidelines](https://lingzy.live/terms/): Zero-tolerance safety standards for respectful global language exchange.
+- [Account & Data Deletion](https://lingzy.live/delete-account/): Step-by-step in-app and email instructions to export or permanently delete a Lingzy account.
+
+## Core Capabilities
+- **48+ World Languages & Native Scripts**: Match by native language, up to 3 learning languages, and 5-level CEFR proficiency bars (`A1`–`C1`).
+- **14 Instant App Interface Languages**: English, Russian, Bengali, Spanish, Chinese, Arabic, Japanese, Korean, French, German, Portuguese, Hindi, Turkish, and Indonesian.
+- **Instant 1-on-1 Voice Match & Live Voice Rooms**: Low-latency WebRTC audio stages filtered across all 48+ languages, plus full-screen live video broadcasts.
+- **Smart Messaging & Moments**: One-tap AI translation, grammar correction feedback, voice messages, Moments photo/video feed, and Learning Studio flashcards.
+- **Trust & Safety**: Automated zero-nudity media moderation, malware-free upload protection, online presence privacy toggles, and instant block/report tools.
+
+## Official Contact
+- Support: support@lingzy.live
+- Privacy: privacy@lingzy.live
+- Safety: safety@lingzy.live
+- Full AI Reference: https://lingzy.live/llms-full.txt
