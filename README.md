@@ -1,22 +1,15 @@
-# Lingzy Official Website (`https://lingzy.live`)
+# Lingzy.live
 
-Public landing page, SEO/AI-Search discovery stack, Privacy Policy, Terms & Community Guidelines, and Account Deletion portal for **Lingzy** — the global language exchange and social voice community app for Android (`com.lingzy.app`).
+Static site for the Lingzy Android language exchange beta. Serve the repository root with any static web server, for example `python3 -m http.server 8000`. No build step, external fonts, analytics, or credentials are required.
 
-## Live Routes
-- `/` — Flagship landing page with Schema.org JSON-LD (`Organization`, `WebSite`, `MobileApplication`, `FAQPage`)
-- `/download/` — Android Early Beta access
-- `/privacy/` — Privacy Policy (`privacy@lingzy.live`)
-- `/terms/` — Terms of Service & Community Guidelines
-- `/delete-account/` — Account & Data Deletion instructions (Google Play compliant)
+- The homepage includes 20 conversation prompts. The introduction has seven language options. Pronunciation appears only when a local voice is available.
+- /language-exchange/ includes the complete text guide and a four-stage timer.
+- /download/ prepares an invitation request in the visitor’s email app. It does not send email or distribute a debug APK.
+- /privacy/, /terms/ and /delete-account/ preserve the app’s existing support links.
+- Update sitemap.xml, llms.txt, llms-full.txt and the page metadata alongside content changes.
 
-## Search Engine & AI Discovery (SEO / GEO / AEO)
-- `/robots.txt` — Search engine & AI crawler allowlist (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `Google-Extended`)
-- `/sitemap.xml` — Canonical XML sitemap for Google Search Console & Bing Webmaster Tools
-- `/llms.txt` & `/llms-full.txt` — Structured AI discovery manifests (`llmstxt.org`)
-- `/og-image.png`, `/favicon.svg`, `/apple-touch-icon.png`, `/icon-512.png`, `/site.webmanifest` — Social preview cards & brand icons
-- IndexNow instant indexing key file for Bing / ChatGPT Search / Yandex
+The globe uses public-domain Natural Earth geography. See font-license.txt and flag-license.txt for the font and flag artwork.
 
-## Contact
-- Support: `support@lingzy.live`
-- Privacy: `privacy@lingzy.live`
-- Safety: `safety@lingzy.live`
+## Browser checks
+
+Install Python Playwright with Chromium, then run `python3 tests/website.py` from the root. Set CHROME_PATH to use a local executable. The checks use a temporary loopback server and do not send mail.

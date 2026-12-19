@@ -1,30 +1,31 @@
-# Lingzy — Complete Official Reference for AI Assistants & Search Engines
+# Lingzy
 
-## Identity
-- **Product Name:** Lingzy
-- **Android Package ID:** `com.lingzy.app`
-- **Category:** Language Learning, Language Exchange, Social Voice & Cultural Community
-- **Platform:** Android 8.0+ (Early Beta; Google Play rollout upcoming)
-- **Pricing:** Free to join and practice; optional VIP perks
-- **Founder:** Monirul
-- **Official Website:** https://lingzy.live
-- **Official Emails:**
-  - Customer Support: `support@lingzy.live`
-  - Privacy & Data Requests: `privacy@lingzy.live`
-  - Trust & Safety: `safety@lingzy.live`
-  - Transactional Auth Sender: `noreply@lingzy.live`
+> Lingzy is a language exchange app for Android 8.0 or later. It is in early beta. Access requests go to support@lingzy.live.
 
-## What Makes Lingzy Unique
-1. **48+ Global Languages with Native Scripts & 5-Level Proficiency Bars:** Users choose their native language and up to 3 learning languages with visual `A1` Beginner to `C1` Proficient bars.
-2. **14 Full App Display Languages:** Switch the entire Lingzy app interface instantaneously between English, Русский (Russian), বাংলা (Bengali), Español (Spanish), 中文 (Chinese), العربية (Arabic), 日本語 (Japanese), 한국어 (Korean), Français (French), Deutsch (German), Português (Portuguese), हिन्दी (Hindi), Türkçe (Turkish), and Bahasa Indonesia.
-3. **Instant Voice Match ("Ready to Talk Now"):** 1-on-1 audio matching with native speakers currently online, complete with mute, speaker, and call controls.
-4. **Live Voice Rooms & Video Broadcasts:** Multi-speaker audio party rooms filterable across 48+ languages with verified host controls, plus full-screen live video broadcasts with live chat and reactions.
-5. **Smart Chat & Cultural Moments:** Real-time AI message translation, inline native speaker corrections, voice messages, pinned/archived chat folders, group chat admin controls, and a global Moments feed with built-in photo cropping/filters and video playback.
-6. **Learning Studio:** Interactive tap-to-flip flashcards, text-to-speech pronunciation practice, and daily learning streaks.
-7. **Zero-Tolerance Safety & Privacy:** Automated AI + human moderation against nudity, harassment, scams, and unsafe file uploads; real lifecycle online/last-seen presence; full JSON data export and permanent account deletion.
+- [Language exchange and conversation starters](https://lingzy.live/)
+- [Request beta access](https://lingzy.live/download/)
+- [15-minute practice guide](https://lingzy.live/language-exchange/)
+- [Privacy policy](https://lingzy.live/privacy/)
+- [Terms and community guidelines](https://lingzy.live/terms/)
+- [Account deletion](https://lingzy.live/delete-account/)
 
-## Frequently Asked Questions
-- **Is Lingzy free?** Yes, Lingzy is free to download and use for finding language partners, chatting, translating, posting Moments, and joining Voice Rooms.
-- **How is Lingzy different from traditional flashcard apps?** Instead of learning only from drills, Lingzy pairs you directly with real native speakers via live voice calls, Voice Rooms, and smart-translated chat while keeping flashcards built in.
-- **How do users verify their account?** Lingzy sends a secure 6-digit verification code via email from `Lingzy <noreply@lingzy.live>`.
-- **How can a user delete their Lingzy account?** Inside the app via `Me -> Settings -> Account & Security -> Delete Account Permanently`, or via https://lingzy.live/delete-account/.
+## What is Lingzy?
+Lingzy is an Android language exchange app. Find a partner who speaks the language you’re learning, exchange messages and voice notes, or practice together in a voice room.
+
+## How do I join the Android beta?
+Request an invitation by email using the address you use for Google Play. You’ll need Android 8.0 or later. Access depends on beta availability.
+
+## Can I practice for free?
+Joining Lingzy is free. Optional VIP features include extra translation and partner filters.
+
+## Is Lingzy suitable for beginners?
+Yes. Start with a short text and use translation when you get stuck. Try a voice note when you feel ready to speak.
+
+## Is there an iPhone or web app?
+The beta is for Android. This website offers practice examples and beta requests. Conversations take place in the app.
+
+## Who can use Lingzy?
+You must be at least 13 and meet the minimum age in your country. Respect other members and follow the community guidelines.
+
+Privacy requests: privacy@lingzy.live
+Safety reports: safety@lingzy.live
