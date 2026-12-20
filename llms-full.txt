@@ -29,3 +29,9 @@ You must be at least 13 and meet the minimum age in your country. Respect other 
 
 Privacy requests: privacy@lingzy.live
 Safety reports: safety@lingzy.live
+
+## Practice without an account
+https://lingzy.live/practice/ offers five conversation prompts per language across 20 languages. The downloadable HTML phrasebook opens offline. It has no chat or sign-in function.
+
+## Support
+Search https://lingzy.live/help/ for troubleshooting. See https://lingzy.live/safety/ and https://lingzy.live/child-safety/ for reporting guidance. https://lingzy.live/status/ checks public website pages from the visitor's browser. It does not measure chat or call availability.

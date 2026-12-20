@@ -26,6 +26,9 @@ with sync_playwright() as p:
   assert page.evaluate("JSON.parse(document.querySelector('script[type=\"application/ld+json\"]').textContent)['@graph'].length")
   for href in page.locator('a').evaluate_all('els=>els.map(e=>e.getAttribute("href"))'):
    if href.startswith('#'):assert page.locator(href).count(),href
+   if href=='/Lingzy-Phrasebook.html':
+    assert page.locator('a[download]').get_attribute('href')==href
+    continue
    if href.startswith('/'):
     url=href.split('?')[0].split('#')[0]
     assert (Path('.'+url)/'index.html').exists(),url
@@ -101,5 +104,22 @@ with sync_playwright() as p:
   page.wait_for_selector('#probe:enabled')
   assert page.locator('#checks '+('.failed' if offline else '.healthy')).count()==4
  print('100 card reveals, search and network checks passed')
+ page.goto(base+'/practice/')
+ with page.expect_download() as dl:
+  page.locator('a[download]').click()
+ assert dl.value.suggested_filename=='Lingzy-Phrasebook.html'
+ assert dl.value.path().read_bytes()==Path('Lingzy-Phrasebook.html').read_bytes()
+ page.goto(dl.value.path().as_uri() if str(dl.value.path()).endswith('.html') else Path('Lingzy-Phrasebook.html').resolve().as_uri())
+ page.context.set_offline(True)
+ page.reload()
+ assert page.locator('section').count()==20
+ assert page.locator('details').count()==100
+ page.click('a[href="#bn"]')
+ page.locator('#bn summary').first.click()
+ assert page.locator('#bn details[open] p').inner_text()=='Hello!'
+ for w in [320,768,1280]:
+  page.set_viewport_size(dict(width=w,height=800))
+  fits()
+ print('Offline phrasebook passed')
  print('Errors',errors[:20])
  assert not errors
