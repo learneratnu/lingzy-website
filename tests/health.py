@@ -70,6 +70,12 @@ def check():
         print('Checked', path)
     for path in sorted(assets):
         data = read(path)
+        if path == '/Lingzy-Phrasebook.html':
+            assert data.count(b'<details>') == 100 and b'<script' not in data
+            if not LIVE:
+                from phrasebook import phrasebook
+                assert data.decode() == phrasebook()
+            continue
         assert data and not data.lstrip().lower().startswith(b'<!doctype html'), path
     print(len(assets), 'assets, internal links, favicon, canonical URLs and sitemap passed')
 

@@ -13,3 +13,7 @@ The globe uses public-domain Natural Earth geography. See font-license.txt and f
 ## Browser checks
 
 Install Python Playwright with Chromium, then run `python3 tests/website.py` from the root. Set CHROME_PATH to use a local executable. The checks use a temporary loopback server and do not send mail.
+
+## Offline practice
+
+The twenty decks under /practice/ each include five phrases. After updating a deck, run `python3 tests/phrasebook.py` to refresh the standalone HTML download, then `python3 tests/health.py` to verify it. Browser tests open the file offline. The phrasebook contains no scripts or remote assets.
