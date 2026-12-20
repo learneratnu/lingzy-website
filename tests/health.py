@@ -10,6 +10,7 @@ from xml.etree.ElementTree import fromstring
 
 ORIGIN = 'https://lingzy.live'
 ROUTES = {'/', '/language-exchange/', '/download/', '/terms/', '/privacy/', '/delete-account/'}
+ROUTES.update(['/safety/', '/child-safety/', '/help/', '/status/', '/updates/', '/practice/', '/practice/es/', '/practice/en/', '/practice/ja/', '/practice/fr/', '/practice/ko/', '/practice/de/', '/practice/bn/', '/practice/pt/', '/practice/zh/', '/practice/ru/', '/practice/ar/', '/practice/hi/', '/practice/tr/', '/practice/id/', '/practice/it/', '/practice/vi/', '/practice/th/', '/practice/pl/', '/practice/nl/', '/practice/uk/'])
 ROOT = Path(__file__).resolve().parents[1]
 LIVE = '--live' in sys.argv
 

@@ -40,6 +40,7 @@ if($('#locale')){
  function show(row){
   current=row
   const [code,name,greeting,phrase,meaning]=row
+  $('#practice-page').href='/practice/'+code+'/'
   $('#selected').textContent=name
   $('#phrase').lang=code;$('#phrase').dir='auto'
   $('#phrase').textContent=greeting+' '+phrase
@@ -147,4 +148,76 @@ if($('#timer')){
  }
  $('#timer').hidden=false
  document.addEventListener('visibilitychange',draw)
+}
+
+if ($('#faq-search')) {
+ const answers=[...document.querySelectorAll('.answers details')]
+ $('#faq-search').oninput=event=>{
+  const words=event.target.value.toLowerCase().trim().split(/\s+/)
+  let count=0
+  for(const item of answers){
+   item.hidden=!words.every(word=>item.textContent.toLowerCase().includes(word))
+   if(!item.hidden)count++
+  }
+  $('#faq-results').textContent=count?count+' matching answers':'No match. Try a shorter phrase or contact support below.'
+ }
+}
+if ($('#probe')) {
+ $('#probe').onclick=async()=>{
+  const button=$('#probe'),status=$('#checked')
+  button.disabled=true
+  status.textContent='Checking…'
+  $('#checks').replaceChildren()
+  const list=[['Homepage','/'],['Help center','/help/'],['Practice cards','/practice/'],['Android beta','/download/']]
+  await Promise.all(list.map(async ([name,path])=>{
+   const row=document.createElement('li'),state=document.createElement('strong')
+   row.append(name,state);$('#checks').append(row)
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000)
+   try {
+    const res=await fetch(path,{cache:'no-store',signal:ctl.signal,credentials:'omit'})
+    const ok=res.ok && (await res.text()).includes('rel="canonical" href="https://lingzy.live'+path+'"')
+    state.textContent=ok?'Reachable':'Check failed'
+    state.className=ok?'healthy':'failed'
+   } catch {state.textContent='Unreachable';state.className='failed'}
+   finally {clearTimeout(timer)}
+  }))
+  status.textContent='Checked at '+new Date().toLocaleTimeString()
+  button.disabled=false
+  button.textContent='Check again'
+ }
+}
+if ($('#deck')) {
+ const cards=[...document.querySelectorAll('.study-card')], synth=window.speechSynthesis
+ let index=0
+ const current=()=>cards[index].querySelector('h2')
+ const voice=()=>synth?.getVoices().find(v=>v.localService && v.lang.split(/[-_]/)[0]===current().lang)
+ function showCard(next){
+  synth?.cancel()
+  index=next
+  cards.forEach((card,i)=>{card.hidden=i!==index;card.querySelector('p').hidden=true})
+  $('#prev-card').disabled=index===0
+  $('#next-card').textContent=index===cards.length-1?'Restart':'Next'
+  $('#reveal').textContent='Meaning'
+  $('#reveal').setAttribute('aria-expanded','false')
+  $('#hear').hidden=!voice()
+ }
+ $('#reveal').onclick=()=>{
+  const meaning=cards[index].querySelector('p')
+  meaning.hidden=!meaning.hidden
+  $('#reveal').textContent=meaning.hidden?'Meaning':'Hide'
+  $('#reveal').setAttribute('aria-expanded',String(!meaning.hidden))
+ }
+ $('#prev-card').onclick=()=>showCard(Math.max(0,index-1))
+ $('#next-card').onclick=()=>showCard((index+1)%cards.length)
+ $('#hear').onclick=()=>{
+  if(!voice())return
+  synth.cancel()
+  const line=new SpeechSynthesisUtterance(current().textContent)
+  line.voice=voice();line.lang=line.voice.lang;line.rate=.85
+  synth.speak(line)
+ }
+ synth?.addEventListener('voiceschanged',()=>{$('#hear').hidden=!voice()})
+ window.addEventListener('pagehide',()=>synth?.cancel())
+ showCard(0)
+ $('.study-tools').hidden=false
 }
