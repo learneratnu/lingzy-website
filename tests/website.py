@@ -75,5 +75,31 @@ with sync_playwright() as p:
  page.click('#reset')
  assert page.inner_text('#remaining')=='02:00'
  print('All timer phases passed')
+ page.set_viewport_size(dict(width=360,height=740))
+ for code in codes:
+  page.goto(base+'/practice/'+code+'/')
+  assert page.locator('.study-card').count()==5
+  for i in range(5):
+   assert page.locator('.study-card:visible h2').get_attribute('lang')==code
+   assert page.locator('.study-card').nth(i).is_visible()
+   assert page.locator('.study-card:visible p').is_hidden()
+   page.click('#reveal')
+   assert page.locator('.study-card:visible p').is_visible()
+   assert page.locator('.study-card:visible p').evaluate('el=>getComputedStyle(el).color')=='rgb(220, 255, 249)'
+   fits()
+   page.click('#next-card')
+  assert page.locator('#prev-card').is_disabled()
+ page.goto(base+'/help/')
+ page.fill('#faq-search','zzz-no-results')
+ assert not page.locator('.answers details:visible').count()
+ page.fill('#faq-search','')
+ assert page.locator('.answers details:visible').count()
+ page.goto(base+'/status/')
+ for offline in [False,True,False]:
+  page.context.set_offline(offline)
+  page.click('#probe')
+  page.wait_for_selector('#probe:enabled')
+  assert page.locator('#checks '+('.failed' if offline else '.healthy')).count()==4
+ print('100 card reveals, search and network checks passed')
  print('Errors',errors[:20])
  assert not errors
