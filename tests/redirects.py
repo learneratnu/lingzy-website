@@ -26,7 +26,7 @@ class IndexingRules(unittest.TestCase):
                 check_robots('/', value)
 
 
-def check_alias(url, target, *verified_intermediates):
+def check_alias(url, target):
     # No automatic following. A redirect to another host must never be fetched.
     try:
         with DIRECT.open(url, timeout=12) as response:
@@ -35,7 +35,7 @@ def check_alias(url, target, *verified_intermediates):
         with error:
             destination = urljoin(url, error.headers.get('Location', ''))
             print(url, error.code, destination)
-            assert error.code in (301, 308) and destination in (target, *verified_intermediates), (
+            assert error.code in (301, 308) and destination == target, (
                 url, error.code, destination, target
             )
 
@@ -45,11 +45,8 @@ def check_live():
     page = Page('/')
     assert page.one('link', 'rel', 'canonical')['href'] == home
     print('Verified direct 200 and canonical', home)
-    check_alias('http://lingzy.live/', home)
-    check_alias('https://www.lingzy.live/', home)
-    # Some hosts enforce HTTPS and host normalization separately. Only accept
-    # an intermediate that was independently verified to go straight to home.
-    check_alias('http://www.lingzy.live/', home, 'https://www.lingzy.live/', 'http://lingzy.live/')
+    for alias in ('http://lingzy.live/', 'https://www.lingzy.live/', 'http://www.lingzy.live/'):
+        check_alias(alias, home)
     if '--homepages' not in sys.argv:
         for path in sorted(ROUTES - {'/'}):
             check_alias(ORIGIN + path.rstrip('/'), ORIGIN + path)
