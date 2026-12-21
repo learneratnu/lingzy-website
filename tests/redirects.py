@@ -1,7 +1,7 @@
 """Check canonical URL rules locally and inspect public aliases on demand."""
 import sys
 import unittest
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import urljoin
 
 from health import DIRECT, ORIGIN, ROUTES, check_internal_link, check_robots
@@ -42,10 +42,7 @@ def check_live():
     check_alias('http://lingzy.live/', ORIGIN + '/')
     for path in sorted(ROUTES - {'/'}):
         check_alias(ORIGIN + path.rstrip('/'), ORIGIN + path)
-    try:
-        check_alias('https://www.lingzy.live/', ORIGIN + '/')
-    except URLError as error:
-        print('::warning::Check www DNS and TLS:', error.reason)
+    check_alias('https://www.lingzy.live/', ORIGIN + '/')
 
 
 if __name__ == '__main__':

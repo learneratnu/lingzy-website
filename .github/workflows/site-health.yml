@@ -24,7 +24,7 @@ jobs:
           python tests/health.py
           python tests/redirects.py
       - name: Check live pages and assets
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'codex/lingzy-indexing-guard'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           python tests/health.py --live
           python tests/redirects.py --live
