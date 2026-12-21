@@ -1,11 +1,13 @@
 """Check local files or the public Lingzy site, without credentials or form submissions."""
 import json
+import re
 import struct
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, build_opener
 from xml.etree.ElementTree import fromstring
 
 ORIGIN = 'https://lingzy.live'
@@ -15,11 +17,49 @@ ROOT = Path(__file__).resolve().parents[1]
 LIVE = '--live' in sys.argv
 
 
+class DirectOnly(HTTPRedirectHandler):
+    """Expose the first HTTP response, even if a redirect returns to the same URL."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+DIRECT = build_opener(DirectOnly)
+
+
+def check_robots(path, directive):
+    assert not re.search(r'\b(noindex|none)\b', directive, re.I), (path, directive)
+
+
+def check_internal_link(source, link):
+    dest = urlsplit(urljoin(ORIGIN + source, link))
+    if dest.hostname not in {'lingzy.live', 'www.lingzy.live'}:
+        return None
+    assert (dest.scheme, dest.netloc) == ('https', 'lingzy.live'), (source, link)
+    route = dest.path or '/'
+    if route.endswith('/index.html'):
+        route = route[:-len('index.html')]
+    elif route + '/' in ROUTES:
+        route += '/'
+    if route in ROUTES:
+        assert (dest.path or '/') == route, (source, link, 'link directly to ' + route)
+    return dest._replace(path=route)
+
+
 def read(path):
     assert path.startswith('/') and not path.startswith('//')
     if LIVE:
-        with urlopen(ORIGIN + path, timeout=12) as response:
-            assert response.status == 200 and response.url == ORIGIN + path, path
+        try:
+            response = DIRECT.open(ORIGIN + path, timeout=12)
+        except HTTPError as error:
+            with error:
+                raise AssertionError((path, error.code, error.headers.get('Location'))) from error
+        with response:
+            assert response.status == 200, (path, response.status)
+            if path in ROUTES:
+                assert 'Refresh' not in response.headers, (path, response.headers['Refresh'])
+                for directive in response.headers.get_all('X-Robots-Tag', []):
+                    check_robots(path, directive)
             return response.read(4_000_000)
     return (ROOT / path[1:] / 'index.html' if path.endswith('/') else ROOT / path[1:]).read_bytes()
 
@@ -40,6 +80,8 @@ class Page(HTMLParser):
 
 
 def check():
+    robots = read('/robots.txt').decode()
+    assert re.findall(r'^Sitemap:\s*(\S+)', robots, re.I | re.M) == [ORIGIN + '/sitemap.xml']
     sitemap = fromstring(read('/sitemap.xml'))
     locations = [e.text for e in sitemap.findall('.//{*}loc')]
     assert sorted(locations) == sorted(ORIGIN + route for route in ROUTES)
@@ -49,19 +91,23 @@ def check():
     pages = {path: Page(path) for path in sorted(ROUTES)}
     for path, page in pages.items():
         assert page.one('link', 'rel', 'canonical')['href'] == ORIGIN + path, path
+        assert page.one('meta', 'property', 'og:url')['content'] == ORIGIN + path, path
         assert page.one('link', 'rel', 'icon')['href'] == '/favicon-96.png', path
         assert page.one('meta', 'name', 'description')['content'].strip(), path
         social = page.one('meta', 'property', 'og:image')['content']
         assert social.startswith(ORIGIN + '/')
         assets.add(urlsplit(social).path)
         for tag, attrs in page.tags:
+            if tag == 'meta':
+                assert attrs.get('http-equiv', '').lower() != 'refresh', (path, attrs)
+                if attrs.get('name', '').lower() in {'robots', 'googlebot'}:
+                    check_robots(path, attrs.get('content', ''))
             link = attrs.get('src') or attrs.get('href')
             if not link:
                 continue
-            dest = urlsplit(urljoin(ORIGIN + path, link))
-            if dest.netloc != 'lingzy.live':
+            dest = check_internal_link(path, link)
+            if dest is None:
                 continue
-            assert dest.scheme == 'https'
             if dest.path in pages:
                 if dest.fragment:
                     assert any(a.get('id') == dest.fragment for _, a in pages[dest.path].tags), (path, link)
