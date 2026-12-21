@@ -23,6 +23,9 @@ jobs:
         run: |
           python tests/health.py
           python tests/redirects.py
+      - name: Verify all three Search Console homepage aliases
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        run: python tests/redirects.py --live --homepages
       - name: Check live pages and assets
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |

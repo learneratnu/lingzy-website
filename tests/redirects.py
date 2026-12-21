@@ -4,7 +4,7 @@ import unittest
 from urllib.error import HTTPError
 from urllib.parse import urljoin
 
-from health import DIRECT, ORIGIN, ROUTES, check_internal_link, check_robots
+from health import DIRECT, ORIGIN, ROUTES, Page, check_internal_link, check_robots
 
 
 class IndexingRules(unittest.TestCase):
@@ -26,7 +26,7 @@ class IndexingRules(unittest.TestCase):
                 check_robots('/', value)
 
 
-def check_alias(url, target):
+def check_alias(url, target, *verified_intermediates):
     # No automatic following. A redirect to another host must never be fetched.
     try:
         with DIRECT.open(url, timeout=12) as response:
@@ -35,14 +35,24 @@ def check_alias(url, target):
         with error:
             destination = urljoin(url, error.headers.get('Location', ''))
             print(url, error.code, destination)
-            assert error.code in (301, 308) and destination == target, (url, error.code, destination, target)
+            assert error.code in (301, 308) and destination in (target, *verified_intermediates), (
+                url, error.code, destination, target
+            )
 
 
 def check_live():
-    check_alias('http://lingzy.live/', ORIGIN + '/')
-    for path in sorted(ROUTES - {'/'}):
-        check_alias(ORIGIN + path.rstrip('/'), ORIGIN + path)
-    check_alias('https://www.lingzy.live/', ORIGIN + '/')
+    home = ORIGIN + '/'
+    page = Page('/')
+    assert page.one('link', 'rel', 'canonical')['href'] == home
+    print('Verified direct 200 and canonical', home)
+    check_alias('http://lingzy.live/', home)
+    check_alias('https://www.lingzy.live/', home)
+    # Some hosts enforce HTTPS and host normalization separately. Only accept
+    # an intermediate that was independently verified to go straight to home.
+    check_alias('http://www.lingzy.live/', home, 'https://www.lingzy.live/', 'http://lingzy.live/')
+    if '--homepages' not in sys.argv:
+        for path in sorted(ROUTES - {'/'}):
+            check_alias(ORIGIN + path.rstrip('/'), ORIGIN + path)
 
 
 if __name__ == '__main__':
