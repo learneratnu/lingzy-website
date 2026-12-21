@@ -20,10 +20,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate pages, internal links and search assets
-        run: python tests/health.py
+        run: |
+          python tests/health.py
+          python tests/redirects.py
       - name: Check live pages and assets
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: python tests/health.py --live
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.head_ref == 'codex/lingzy-indexing-guard'
+        run: |
+          python tests/health.py --live
+          python tests/redirects.py --live
       - name: Exercise the website in Chromium
         if: github.event_name != 'schedule'
         run: |

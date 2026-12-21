@@ -17,3 +17,9 @@ Install Python Playwright with Chromium, then run `python3 tests/website.py` fro
 ## Offline practice
 
 The twenty decks under /practice/ each include five phrases. After updating a deck, run `python3 tests/phrasebook.py` to refresh the standalone HTML download, then `python3 tests/health.py` to verify it. Browser tests open the file offline. The phrasebook contains no scripts or remote assets.
+
+## Search indexing checks
+
+Link to the HTTPS address on `lingzy.live` with a trailing slash for directories. Keep HTTP, www and slashless variants out of the sitemap and internal navigation. A redirecting source can appear as “Page with redirect” in Search Console even when the destination is indexed.
+
+Run `python3 tests/health.py` and `python3 tests/redirects.py` locally. With `--live`, the first checks each published sitemap URL for a direct 200 response and matching canonical metadata. The second checks the common permanent redirects. Both run every six hours in GitHub Actions. After a Search Console alert, compare the exact example URL with its destination using URL Inspection. Investigate if the destination is wrong, is blocked, or redirects again.
